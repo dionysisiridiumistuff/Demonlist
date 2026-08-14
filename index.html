@@ -1,234 +1,540 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Demon List</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0f1117;
-      color: #ffffff;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-```
-header {
-  background: #161b22;
-  border-bottom: 1px solid #2a2f3a;
-  padding: 28px 16px;
-  text-align: center;
-}
+    <title>My Demon List</title>
 
-h1 {
-  margin: 0;
-  color: #ff5555;
-  font-size: 2.2rem;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-header p {
-  margin-top: 8px;
-  color: #aab2bf;
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #101114;
+            color: #ffffff;
+            min-height: 100vh;
+        }
 
-.container {
-  max-width: 900px;
-  margin: 24px auto;
-  padding: 0 16px;
-}
+        header {
+            background: #17191e;
+            border-bottom: 1px solid #292c33;
+            padding: 25px 20px;
+        }
 
-.toolbar {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
+        .header-content {
+            max-width: 1100px;
+            margin: auto;
+        }
 
-input {
-  flex: 1;
-  min-width: 180px;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #2a2f3a;
-  background: #161b22;
-  color: white;
-  outline: none;
-}
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
 
-button {
-  padding: 12px 18px;
-  border: none;
-  border-radius: 10px;
-  background: #ff5555;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
+        .subtitle {
+            color: #9297a3;
+        }
 
-button:hover {
-  background: #ff7777;
-}
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
 
-.level {
-  display: grid;
-  grid-template-columns: 70px 1fr auto;
-  gap: 16px;
-  align-items: center;
-  background: #161b22;
-  border: 1px solid #2a2f3a;
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 12px;
-  transition: transform 0.15s ease;
-}
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
 
-.level:hover {
-  transform: translateY(-2px);
-}
+        .controls input {
+            flex: 1;
+        }
 
-.rank {
-  font-size: 1.3rem;
-  font-weight: bold;
-  color: #ff5555;
-  text-align: center;
-}
+        input,
+        select {
+            background: #191b20;
+            border: 1px solid #30343c;
+            color: white;
+            padding: 13px;
+            border-radius: 7px;
+            outline: none;
+        }
 
-.name {
-  font-size: 1.1rem;
-  font-weight: bold;
-}
+        input:focus,
+        select:focus {
+            border-color: #666d7a;
+        }
 
-.meta {
-  color: #aab2bf;
-  margin-top: 4px;
-  font-size: 0.95rem;
-}
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 13px 18px;
+            background: #5865f2;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-.video a {
-  color: #7cc7ff;
-  text-decoration: none;
-  font-weight: bold;
-}
+        button:hover {
+            background: #4752c4;
+        }
 
-.video a:hover {
-  text-decoration: underline;
-}
+        .level {
+            display: flex;
+            align-items: center;
+            background: #181a1f;
+            border: 1px solid #292c33;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            padding: 16px;
+            transition: 0.15s;
+        }
 
-.footer {
-  text-align: center;
-  color: #6e7681;
-  padding: 32px 16px;
-  font-size: 0.9rem;
-}
+        .level:hover {
+            background: #1d2026;
+            transform: translateY(-1px);
+        }
 
-@media (max-width: 600px) {
-  .level {
-    grid-template-columns: 56px 1fr;
-  }
+        .rank {
+            width: 65px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #8d93a0;
+        }
 
-  .video {
-    grid-column: 2;
-  }
-}
-```
+        .level-info {
+            flex: 1;
+            padding-left: 15px;
+        }
 
-  </style>
+        .level-name {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .creator {
+            color: #9297a3;
+            font-size: 14px;
+        }
+
+        .difficulty {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .extreme {
+            background: #7d1d1d;
+            color: #ffb4b4;
+        }
+
+        .insane {
+            background: #49326d;
+            color: #d8bfff;
+        }
+
+        .hard {
+            background: #234b70;
+            color: #b5ddff;
+        }
+
+        .video {
+            color: #ff5555;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .video:hover {
+            text-decoration: underline;
+        }
+
+        .delete {
+            background: #2a2d34;
+            color: #ff7777;
+            padding: 8px 10px;
+        }
+
+        .delete:hover {
+            background: #3a2528;
+        }
+
+        .add-section {
+            background: #181a1f;
+            border: 1px solid #292c33;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 35px;
+        }
+
+        .add-section h2 {
+            margin-bottom: 15px;
+        }
+
+        .form {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1fr 2fr auto;
+            gap: 10px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777d89;
+            padding: 40px;
+        }
+
+        footer {
+            text-align: center;
+            color: #686e79;
+            padding: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            .form {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .level {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .rank {
+                width: 45px;
+            }
+
+            .difficulty {
+                margin-right: 0;
+            }
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <h1>Our Demon List</h1>
-    <p>A simple Pointercrate-style list for friends</p>
-  </header>
 
-  <div class="container">
-    <div class="toolbar">
-      <input id="levelName" type="text" placeholder="Level name" />
-      <input id="creator" type="text" placeholder="Creator" />
-      <input id="video" type="url" placeholder="Video URL (optional)" />
-      <button onclick="addLevel()">Add Level</button>
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>My Demon List</h1>
+        <p class="subtitle">A personal list for me and my friends</p>
+    </div>
+</header>
+
+<main>
+
+    <div class="controls">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search levels or creators..."
+            oninput="renderLevels()"
+        >
+
+        <select id="filter" onchange="renderLevels()">
+            <option value="all">All Difficulties</option>
+            <option value="Extreme Demon">Extreme Demon</option>
+            <option value="Insane Demon">Insane Demon</option>
+            <option value="Hard Demon">Hard Demon</option>
+        </select>
     </div>
 
-```
-<div id="list"></div>
-```
+    <div id="levelList"></div>
 
-  </div>
+    <section class="add-section">
+        <h2>Add a Level</h2>
 
-  <div class="footer">
-    Hosted with GitHub Pages
-  </div>
+        <div class="form">
 
-  <script>
-    // ===== STARTING LEVELS =====
-    let levels = [
-      {
-        name: "Acheron",
-        creator: "Ryamu",
-        video: "https://www.youtube.com/"
-      },
-      {
-        name: "Tidal Wave",
-        creator: "OniLink",
-        video: "https://www.youtube.com/"
-      },
-      {
-        name: "Silent Clubstep",
-        creator: "Sailent",
-        video: "https://www.youtube.com/"
-      }
+            <input
+                type="text"
+                id="levelName"
+                placeholder="Level name"
+            >
+
+            <input
+                type="text"
+                id="creator"
+                placeholder="Creator"
+            >
+
+            <select id="difficulty">
+                <option>Extreme Demon</option>
+                <option>Insane Demon</option>
+                <option>Hard Demon</option>
+            </select>
+
+            <input
+                type="text"
+                id="video"
+                placeholder="YouTube link (optional)"
+            >
+
+            <button onclick="addLevel()">Add Level</button>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    My Demon List • Made for the squad
+</footer>
+
+<script>
+
+    const defaultLevels = [
+        {
+            name: "Acheron",
+            creator: "Ryamu",
+            difficulty: "Extreme Demon",
+            video: "https://www.youtube.com/"
+        },
+        {
+            name: "Tidal Wave",
+            creator: "OniLink",
+            difficulty: "Extreme Demon",
+            video: "https://www.youtube.com/"
+        },
+        {
+            name: "Silent Clubstep",
+            creator: "TheRealSailent",
+            difficulty: "Extreme Demon",
+            video: "https://www.youtube.com/"
+        },
+        {
+            name: "Bloodbath",
+            creator: "Riot",
+            difficulty: "Extreme Demon",
+            video: "https://www.youtube.com/"
+        },
+        {
+            name: "Cataclysm",
+            creator: "GgB0y",
+            difficulty: "Extreme Demon",
+            video: "https://www.youtube.com/"
+        }
     ];
 
-    function renderList() {
-      const list = document.getElementById("list");
-      list.innerHTML = "";
+    let levels = JSON.parse(localStorage.getItem("myDemonList"));
 
-      levels.forEach((level, index) => {
-        const div = document.createElement("div");
-        div.className = "level";
+    if (!levels) {
+        levels = defaultLevels;
+        saveLevels();
+    }
 
-        div.innerHTML = `
-          <div class="rank">#${index + 1}</div>
-          <div>
-            <div class="name">${level.name}</div>
-            <div class="meta">by ${level.creator}</div>
-          </div>
-          <div class="video">
-            ${level.video && level.video !== "#"
-              ? `<a href="${level.video}" target="_blank">Watch</a>`
-              : ""}
-          </div>
-        `;
-
-        list.appendChild(div);
-      });
+    function saveLevels() {
+        localStorage.setItem(
+            "myDemonList",
+            JSON.stringify(levels)
+        );
     }
 
     function addLevel() {
-      const name = document.getElementById("levelName").value.trim();
-      const creator = document.getElementById("creator").value.trim();
-      const video = document.getElementById("video").value.trim();
 
-      if (!name || !creator) {
-        alert("Please enter a level name and creator.");
-        return;
-      }
+        const name =
+            document.getElementById("levelName").value.trim();
 
-      levels.push({
-        name,
-        creator,
-        video: video || "#"
-      });
+        const creator =
+            document.getElementById("creator").value.trim();
 
-      renderList();
+        const difficulty =
+            document.getElementById("difficulty").value;
 
-      document.getElementById("levelName").value = "";
-      document.getElementById("creator").value = "";
-      document.getElementById("video").value = "";
+        const video =
+            document.getElementById("video").value.trim();
+
+        if (!name || !creator) {
+            alert("Please enter a level name and creator.");
+            return;
+        }
+
+        levels.push({
+            name: name,
+            creator: creator,
+            difficulty: difficulty,
+            video: video
+        });
+
+        saveLevels();
+
+        document.getElementById("levelName").value = "";
+        document.getElementById("creator").value = "";
+        document.getElementById("video").value = "";
+
+        renderLevels();
     }
 
-    renderList();
-  </script>
+    function deleteLevel(index) {
+
+        if (
+            confirm(
+                "Are you sure you want to remove this level?"
+            )
+        ) {
+
+            levels.splice(index, 1);
+
+            saveLevels();
+
+            renderLevels();
+        }
+    }
+
+    function getDifficultyClass(difficulty) {
+
+        if (difficulty === "Extreme Demon") {
+            return "extreme";
+        }
+
+        if (difficulty === "Insane Demon") {
+            return "insane";
+        }
+
+        return "hard";
+    }
+
+    function renderLevels() {
+
+        const list =
+            document.getElementById("levelList");
+
+        const search =
+            document
+                .getElementById("search")
+                .value
+                .toLowerCase();
+
+        const filter =
+            document.getElementById("filter").value;
+
+        const filtered =
+            levels.filter(level => {
+
+                const matchesSearch =
+                    level.name
+                        .toLowerCase()
+                        .includes(search) ||
+
+                    level.creator
+                        .toLowerCase()
+                        .includes(search);
+
+                const matchesDifficulty =
+                    filter === "all" ||
+                    level.difficulty === filter;
+
+                return matchesSearch &&
+                       matchesDifficulty;
+            });
+
+        if (filtered.length === 0) {
+
+            list.innerHTML =
+                `<div class="empty">
+                    No levels found.
+                </div>`;
+
+            return;
+        }
+
+        list.innerHTML = "";
+
+        filtered.forEach((level) => {
+
+            const originalIndex =
+                levels.indexOf(level);
+
+            const rank =
+                originalIndex + 1;
+
+            const div =
+                document.createElement("div");
+
+            div.className = "level";
+
+            div.innerHTML = `
+
+                <div class="rank">
+                    #${rank}
+                </div>
+
+                <div class="level-info">
+
+                    <div class="level-name">
+                        ${escapeHTML(level.name)}
+                    </div>
+
+                    <div class="creator">
+                        by ${escapeHTML(level.creator)}
+                    </div>
+
+                </div>
+
+                <div class="difficulty ${getDifficultyClass(level.difficulty)}">
+                    ${escapeHTML(level.difficulty)}
+                </div>
+
+                ${
+                    level.video
+                    ?
+                    `<a
+                        class="video"
+                        href="${escapeAttribute(level.video)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        VIDEO
+                    </a>`
+                    :
+                    ""
+                }
+
+                <button
+                    class="delete"
+                    onclick="deleteLevel(${originalIndex})"
+                >
+                    ✕
+                </button>
+            `;
+
+            list.appendChild(div);
+        });
+    }
+
+    function escapeHTML(text) {
+
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttribute(text) {
+
+        return text
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    renderLevels();
+
+</script>
 
 </body>
 </html>
