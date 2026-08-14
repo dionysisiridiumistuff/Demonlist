@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Demon List</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f1117;
+      color: #ffffff;
+    }
+
+```
+header {
+  background: #161b22;
+  border-bottom: 1px solid #2a2f3a;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: #ff5555;
+  font-size: 2.2rem;
+}
+
+header p {
+  margin-top: 8px;
+  color: #aab2bf;
+}
+
+.container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+input {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #2a2f3a;
+  background: #161b22;
+  color: white;
+  outline: none;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #ff5555;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff7777;
+}
+
+.level {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  background: #161b22;
+  border: 1px solid #2a2f3a;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: transform 0.15s ease;
+}
+
+.level:hover {
+  transform: translateY(-2px);
+}
+
+.rank {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #ff5555;
+  text-align: center;
+}
+
+.name {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.meta {
+  color: #aab2bf;
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+.video a {
+  color: #7cc7ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.video a:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  text-align: center;
+  color: #6e7681;
+  padding: 32px 16px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .level {
+    grid-template-columns: 56px 1fr;
+  }
+
+  .video {
+    grid-column: 2;
+  }
+}
+```
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Our Demon List</h1>
+    <p>A simple Pointercrate-style list for friends</p>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <input id="levelName" type="text" placeholder="Level name" />
+      <input id="creator" type="text" placeholder="Creator" />
+      <input id="video" type="url" placeholder="Video URL (optional)" />
+      <button onclick="addLevel()">Add Level</button>
+    </div>
+
+```
+<div id="list"></div>
+```
+
+  </div>
+
+  <div class="footer">
+    Hosted with GitHub Pages
+  </div>
+
+  <script>
+    // ===== STARTING LEVELS =====
+    let levels = [
+      {
+        name: "Acheron",
+        creator: "Ryamu",
+        video: "https://www.youtube.com/"
+      },
+      {
+        name: "Tidal Wave",
+        creator: "OniLink",
+        video: "https://www.youtube.com/"
+      },
+      {
+        name: "Silent Clubstep",
+        creator: "Sailent",
+        video: "https://www.youtube.com/"
+      }
+    ];
+
+    function renderList() {
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+
+      levels.forEach((level, index) => {
+        const div = document.createElement("div");
+        div.className = "level";
+
+        div.innerHTML = `
+          <div class="rank">#${index + 1}</div>
+          <div>
+            <div class="name">${level.name}</div>
+            <div class="meta">by ${level.creator}</div>
+          </div>
+          <div class="video">
+            ${level.video && level.video !== "#"
+              ? `<a href="${level.video}" target="_blank">Watch</a>`
+              : ""}
+          </div>
+        `;
+
+        list.appendChild(div);
+      });
+    }
+
+    function addLevel() {
+      const name = document.getElementById("levelName").value.trim();
+      const creator = document.getElementById("creator").value.trim();
+      const video = document.getElementById("video").value.trim();
+
+      if (!name || !creator) {
+        alert("Please enter a level name and creator.");
+        return;
+      }
+
+      levels.push({
+        name,
+        creator,
+        video: video || "#"
+      });
+
+      renderList();
+
+      document.getElementById("levelName").value = "";
+      document.getElementById("creator").value = "";
+      document.getElementById("video").value = "";
+    }
+
+    renderList();
+  </script>
+
+</body>
+</html>
