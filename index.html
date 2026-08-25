@@ -1131,6 +1131,10 @@ async function deleteLevel(
    LOAD
 ===================================================== */
 
+function calculatePoints(rank) {
+    return 350 * Math.pow(0.9, Number(rank) - 1);
+}
+
 
 async function loadLevels() {
 
