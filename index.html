@@ -1272,6 +1272,8 @@ function renderLevels() {
     filtered.forEach(
         level => {
 
+            const points = calculatePoints(level.rank);
+
 
             const div =
                 document.createElement(
